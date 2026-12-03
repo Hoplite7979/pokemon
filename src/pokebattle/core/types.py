@@ -2,6 +2,7 @@
 File Name: types.py
 File Description: Contains the PokemonType and TypeChart classes.
 """
+
 # from dataclasses import dataclass
 from enum import Enum
 
@@ -33,25 +34,24 @@ class PokemonType(Enum):
 
 
 class TypeChart:
-    """All types in the game attacking and defending each other. 
+    """All types in the game attacking and defending each other.
     Defines the multipliers for each pair.
 
     Attributes:
         chart: The type chart dictionary
     """
 
-    def __init__(self, type_matchups: dict[(Enum, Enum), float]) -> None:
+    def __init__(self, type_matchups: dict[tuple[Enum, Enum], float]) -> None:
         """Initializes the type chart dictionary
-        
+
         Args:
             multiplier_input
         """
         self.type_matchups = type_matchups
-    
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:
         """Initializes the type chart dictionary
-                
+
         Args:
             attacking_type: Pokemon type attacking
             defending_type: Pokemon type receiving the attack
@@ -59,4 +59,4 @@ class TypeChart:
         return:
             float, either 0.0, 0.25, 0.5, 1.0, 2.0, 4.0
         """
-        return self.type_matchups.get((attacking_type, defending_type), 1.0) # Default 1.0
+        return self.type_matchups.get((attacking_type, defending_type), 1.0)  # Default 1.0

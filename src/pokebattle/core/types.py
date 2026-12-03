@@ -31,15 +31,6 @@ class PokemonType(Enum):
     DRAGON = "dragon"
     DARK = "dark"
 
-    @classmethod
-    def _missing_(cls, type):
-        """Raises an error if type is invalid
-        
-        Args:
-            type: A string to check if it is valid
-        """
-        raise ValueError()
-
 
 pretend_yaml_type_chart = {(PokemonType.FIRE, PokemonType.GRASS): 2.0,
                            (PokemonType.FIRE, PokemonType.FIRE): 0.5,
@@ -65,9 +56,9 @@ class TypeChart:
         Args:
             multiplier_input
         """
+        self.type_chart = pretend_yaml_type_chart.copy()
 
-        # By hand for now
-        self.type_chart = {}
+        return self.multiplier(multiplier_input.keys()[0], multiplier_input.keys()[1])
     
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:
@@ -81,6 +72,4 @@ class TypeChart:
             float, either 0.0, 0.25, 0.5, 1.0, 2.0, 4.0
         """
         if (attacking_type, defending_type) in self.type_chart:
-            return self.type_chart(attacking_type, defending_type)
-        else:
-            return 1.0
+            return self.type_chart[(attacking_type, defending_type), 1.0] # Default 1.0

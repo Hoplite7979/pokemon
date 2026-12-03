@@ -50,15 +50,13 @@ class TypeChart:
         chart: The type chart dictionary
     """
 
-    def __init__(self, multiplier_input: dict):
+    def __init__(self, type_matchups: dict[(Enum, Enum), float]) -> None:
         """Initializes the type chart dictionary
         
         Args:
             multiplier_input
         """
-        self.type_chart = pretend_yaml_type_chart.copy()
-
-        return self.multiplier(multiplier_input.keys()[0], multiplier_input.keys()[1])
+        self.type_matchups = type_matchups
     
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:
@@ -71,5 +69,5 @@ class TypeChart:
         return:
             float, either 0.0, 0.25, 0.5, 1.0, 2.0, 4.0
         """
-        if (attacking_type, defending_type) in self.type_chart:
-            return self.type_chart[(attacking_type, defending_type), 1.0] # Default 1.0
+        if (attacking_type, defending_type) in pretend_yaml_type_chart:
+            return self.type_matchups[(attacking_type, defending_type), 1.0] # Default 1.0

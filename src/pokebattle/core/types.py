@@ -41,16 +41,17 @@ class TypeChart:
         chart: The type chart dictionary
     """
 
-    def __init__(self, type_matchups: dict[tuple[Enum, Enum], float]) -> None:
+    def __init__(self, type_matchups: dict[tuple[PokemonType, PokemonType], float]) -> None:
         """Initializes the type chart dictionary
 
         Args:
             multiplier_input
         """
-        self.type_matchups = type_matchups
+        self.type_matchups = type_matchups.copy()
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:
-        """Initializes the type chart dictionary
+        """Calculates the multiplier between an attacking type and
+        a defending type.
 
         Args:
             attacking_type: Pokemon type attacking

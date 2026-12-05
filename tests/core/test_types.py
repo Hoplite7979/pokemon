@@ -53,8 +53,8 @@ def test_unlisted_chart_returns_its_multiplier():
 
 def test_invalid_multiplier_raises():
     invalid_chart = TypeChart({(PokemonType.FIRE, PokemonType.GRASS): 3.0})
-    with pytest.raises(AssertionError):
-        assert invalid_chart.multiplier(PokemonType.FIRE, PokemonType.GRASS) == 2.0
+    with pytest.raises(ValueError):
+        invalid_chart.multiplier(PokemonType.FIRE, PokemonType.GRASS)
 
 
 def test_editing_original_dict_does_not_change_chart():

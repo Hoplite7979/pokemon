@@ -47,7 +47,9 @@ class TypeChart:
         Args:
             multiplier_input
         """
-        self.type_matchups = type_matchups.copy()
+        for key, value in type_matchups.items():
+            if value != type_matchups.multiplier(key):
+                ValueError(f"Invalid multiplier {value} for {key[0]} -> {key[1]}")
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:
         """Calculates the multiplier between an attacking type and

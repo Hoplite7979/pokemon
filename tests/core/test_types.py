@@ -57,8 +57,7 @@ def test_invalid_multiplier_raises():
 
 
 def test_editing_original_dict_does_not_change_chart():
-    input_chart = TypeChart({(PokemonType.FIRE, PokemonType.GRASS): 2.0})
-    input_chart[(PokemonType.FIRE, PokemonType.GRASS)] = 0.5
-    result = input_chart.multiplier(PokemonType.FIRE, PokemonType.GRASS)
-    assert result == 2.0
-
+    original = {(PokemonType.FIRE, PokemonType.GRASS): 2.0}
+    chart = TypeChart(original)
+    original[(PokemonType.FIRE, PokemonType.GRASS)] = 0.5
+    assert chart.multiplier(PokemonType.FIRE, PokemonType.GRASS) == 2.0

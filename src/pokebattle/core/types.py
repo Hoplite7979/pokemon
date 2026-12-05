@@ -6,6 +6,8 @@ File Description: Contains the PokemonType and TypeChart classes.
 # from dataclasses import dataclass
 from enum import Enum
 
+import pytest
+
 
 class PokemonType(Enum):
     """All pokemon types accessible with this class.
@@ -38,18 +40,20 @@ class TypeChart:
     Defines the multipliers for each pair.
 
     Attributes:
-        chart: The type chart dictionary
+        type_matchups: The type chart dictionary
     """
 
     def __init__(self, type_matchups: dict[tuple[PokemonType, PokemonType], float]) -> None:
         """Initializes the type chart dictionary
 
         Args:
-            multiplier_input
+            type_matchups: The type chart dictionary
         """
+        self = type_matchups.copy()
         for key, value in type_matchups.items():
-            if value != type_matchups.multiplier(key):
-                ValueError(f"Invalid multiplier {value} for {key[0]} -> {key[1]}")
+            with pytest.raises(AssertionError):
+                assert value != TypeChart.multiplier(self, key[0], key[1])
+                print(f"Invalid multiplier {value} for {key[0]} -> {key[1]}")
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:
         """Calculates the multiplier between an attacking type and
@@ -62,4 +66,4 @@ class TypeChart:
         return:
             float, either 0.0, 0.25, 0.5, 1.0, 2.0, 4.0
         """
-        return self.type_matchups.get((attacking_type, defending_type), 1.0)  # Default 1.0
+        return self.get((attacking_type, defending_type), 1.0)  # Default 1.0

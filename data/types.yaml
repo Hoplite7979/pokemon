@@ -4,7 +4,7 @@ normal:                             # attacking
   no_effect: [ghost]                # defending
 fighting:
   super_effective: [normal, rock, steel, ice, dark]
-  not_very_effective: [flying, poison, psychic]
+  not_very_effective: [flying, poison, psychic, bug]
   no_effect: [ghost]
 flying:
   super_effective: [fighting, bug, grass]
@@ -28,7 +28,7 @@ bug:
   no_effect: []
 ghost:
   super_effective: [ghost, psychic]
-  not_very_effective: [dark]
+  not_very_effective: [steel, dark]
   no_effect: [normal]
 steel:
   super_effective: [rock, ice]
@@ -64,5 +64,5 @@ dragon:
   no_effect: []
 dark:
   super_effective: [ghost, psychic]
-  not_very_effective: [fighting, dark]
+  not_very_effective: [fighting, dark, steel]
   no_effect: []

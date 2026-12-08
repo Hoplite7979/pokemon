@@ -61,3 +61,8 @@ def test_editing_original_dict_does_not_change_chart():
     chart = TypeChart(original)
     original[(PokemonType.FIRE, PokemonType.GRASS)] = 0.5
     assert chart.multiplier(PokemonType.FIRE, PokemonType.GRASS) == 2.0
+
+def test_immunity_is_allowed():
+    immunity = {(PokemonType.NORMAL, PokemonType.GHOST): 0.0}
+    chart = TypeChart(immunity)
+    assert chart.multiplier(PokemonType.NORMAL, PokemonType.GHOST) == 0.0

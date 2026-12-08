@@ -6,6 +6,7 @@ File Description: Contains the PokemonType and TypeChart classes.
 # from dataclasses import dataclass
 from enum import Enum
 
+ALLOWED_MULTIPLIERS = (0.0, 0.25, 0.5, 2.0, 4.0)
 
 class PokemonType(Enum):
     """All pokemon types accessible with this class.
@@ -48,11 +49,9 @@ class TypeChart:
             type_matchups: The type chart dictionary
         """
 
-        ALLOWED_MULIPLIERS = (0.5, 1.0, 2.0)
-
         self.type_matchups = type_matchups.copy()
         for key, value in type_matchups.items():
-            if value not in ALLOWED_MULIPLIERS:
+            if value not in ALLOWED_MULTIPLIERS:
                 raise ValueError(f"Invalid multiplier {value} for {key[0]} -> {key[1]}")
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:

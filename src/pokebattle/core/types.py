@@ -47,9 +47,12 @@ class TypeChart:
         Args:
             type_matchups: The type chart dictionary
         """
+
+        ALLOWED_MULIPLIERS = (0.5, 1.0, 2.0)
+
         self.type_matchups = type_matchups.copy()
         for key, value in type_matchups.items():
-            if value != TypeChart.multiplier(self, key[0], key[1]):
+            if value not in ALLOWED_MULIPLIERS:
                 raise ValueError(f"Invalid multiplier {value} for {key[0]} -> {key[1]}")
 
     def multiplier(self, attacking_type: PokemonType, defending_type: PokemonType) -> float:

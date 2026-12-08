@@ -72,7 +72,7 @@ class TypeChart:
     def effectiveness(
         self,
         attacking: PokemonType,
-        defending: tuple[PokemonType] | tuple[PokemonType, PokemonType],
+        defending: tuple[PokemonType] | tuple[PokemonType, ...],
     ) -> float:
         """Calculates the effectiveness between an attacking type and
         a defending type or two defending types.

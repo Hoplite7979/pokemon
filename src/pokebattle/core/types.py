@@ -8,6 +8,7 @@ from enum import Enum
 
 ALLOWED_MULTIPLIERS = (0.0, 0.25, 0.5, 2.0, 4.0)
 
+
 class PokemonType(Enum):
     """All pokemon types accessible with this class.
 

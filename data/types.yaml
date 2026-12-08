@@ -1,0 +1,68 @@
+normal:                             # attacking
+  super_effective: []               # defending
+  not_very_effective: [rock, steel] # defending
+  no_effect: [ghost]                # defending
+fighting:
+  super_effective: [normal, rock, steel, ice, dark]
+  not_very_effective: [flying, poison, psychic]
+  no_effect: [ghost]
+flying:
+  super_effective: [fighting, bug, grass]
+  not_very_effective: [rock, steel, electric]
+  no_effect: []
+poison:
+  super_effective: [grass]
+  not_very_effective: [poison, ground, rock, ghost]
+  no_effect: [steel]
+ground:
+  super_effective: [poison, rock, steel, fire, electric]
+  not_very_effective: [bug, grass]
+  no_effect: [flying]
+rock:
+  super_effective: [flying, bug, fire, ice]
+  not_very_effective: [fighting, ground, steel]
+  no_effect: []
+bug:
+  super_effective: [grass, psychic, dark]
+  not_very_effective: [fighting, flying, poison, ghost, steel, fire]
+  no_effect: []
+ghost:
+  super_effective: [ghost, psychic]
+  not_very_effective: [dark]
+  no_effect: [normal]
+steel:
+  super_effective: [rock, ice]
+  not_very_effective: [steel, fire, water, electric]
+  no_effect: []
+fire:
+  super_effective: [bug, steel, grass, ice]
+  not_very_effective: [rock, fire, water, dragon]
+  no_effect: []
+water:
+  super_effective: [ground, rock, fire]
+  not_very_effective: [water, grass, dragon]
+  no_effect: []
+grass:
+  super_effective: [ground, rock, water]
+  not_very_effective: [flying, poison, bug, steel, fire, grass, dragon]
+  no_effect: []
+electric:
+  super_effective: [flying, water]
+  not_very_effective: [grass, electric, dragon]
+  no_effect: [ground]
+psychic:
+  super_effective: [fighting, poison]
+  not_very_effective: [steel, psychic]
+  no_effect: [dark]
+ice:
+  super_effective: [flying, ground, grass, dragon]
+  not_very_effective: [steel, fire, water, ice]
+  no_effect: []
+dragon:
+  super_effective: [dragon]
+  not_very_effective: [steel]
+  no_effect: []
+dark:
+  super_effective: [ghost, psychic]
+  not_very_effective: [fighting, dark]
+  no_effect: []

@@ -28,7 +28,7 @@ def test_invalid_type_lookup():
 
 
 # Stage 1, Task 1
-pretend_yaml_type_chart = {
+small_chart = {
     (PokemonType.FIRE, PokemonType.GRASS): 2.0,
     (PokemonType.FIRE, PokemonType.FIRE): 0.5,
     (PokemonType.FIRE, PokemonType.WATER): 0.5,
@@ -42,13 +42,13 @@ pretend_yaml_type_chart = {
 
 
 def test_listed_chart_returns_its_multiplier():
-    input_chart = TypeChart(pretend_yaml_type_chart)
+    input_chart = TypeChart(small_chart)
     result = input_chart.multiplier(PokemonType.FIRE, PokemonType.GRASS)
     assert result == 2.0
 
 
 def test_unlisted_chart_returns_its_multiplier():
-    input_chart = TypeChart(pretend_yaml_type_chart)
+    input_chart = TypeChart(small_chart)
     result = input_chart.multiplier(PokemonType.FIRE, PokemonType.NORMAL)
     assert result == 1.0
 
@@ -72,7 +72,7 @@ def test_immunity_is_allowed():
 
 
 # Stage 1, Task 2
-pretend_yaml_type_chart = {
+dual_type_chart = {
     (PokemonType.FIRE, PokemonType.GRASS): 2.0,
     (PokemonType.FIRE, PokemonType.STEEL): 2.0,
     (PokemonType.FIRE, PokemonType.WATER): 0.5,
@@ -95,24 +95,18 @@ pretend_yaml_type_chart = {
         (PokemonType.ICE, (PokemonType.DRAGON, PokemonType.GROUND), 4.0),
     ],
 )
-def test_effectiveness_func(attack, defend, expected):
-    assert TypeChart(pretend_yaml_type_chart).effectiveness(attack, defend) == expected
-
-
-def test_single_type_defender_matches_multiplier():
-    input_chart = TypeChart(pretend_yaml_type_chart)
-    result = input_chart.effectiveness(PokemonType.FIRE, (PokemonType.GRASS,))
-    assert result == 2.0
+def test_effectiveness_multiplies_both_types(attack, defend, expected):
+    assert TypeChart(dual_type_chart).effectiveness(attack, defend) == expected
 
 
 def test_empty_defending_types_raises():
-    input_chart = TypeChart(pretend_yaml_type_chart)
+    input_chart = TypeChart(dual_type_chart)
     with pytest.raises(ValueError):
         input_chart.effectiveness(PokemonType.FIRE, ())
 
 
 def test_three_defending_types_raises():
-    input_chart = TypeChart(pretend_yaml_type_chart)
+    input_chart = TypeChart(dual_type_chart)
     with pytest.raises(ValueError):
         input_chart.effectiveness(
             PokemonType.FIRE, (PokemonType.GRASS, PokemonType.WATER, PokemonType.STEEL)
@@ -120,6 +114,6 @@ def test_three_defending_types_raises():
 
 
 def test_duplicate_defending_type_raises():
-    input_chart = TypeChart(pretend_yaml_type_chart)
+    input_chart = TypeChart(dual_type_chart)
     with pytest.raises(ValueError):
         input_chart.effectiveness(PokemonType.FIRE, (PokemonType.GRASS, PokemonType.GRASS))

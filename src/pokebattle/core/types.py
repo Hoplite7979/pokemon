@@ -5,6 +5,9 @@ File Description: Contains the PokemonType and TypeChart classes.
 
 # from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
+
+import yaml
 
 ALLOWED_MULTIPLIERS = (0.0, 0.5, 2.0)
 
@@ -94,3 +97,39 @@ class TypeChart:
             )
         else:
             raise ValueError("More than two defending types were provided")
+
+
+def load_type_chart(path: Path) -> TypeChart:
+    """
+
+    Args:
+        path:
+
+    return:
+        TypeChart
+    """
+
+    yaml_file = f"{path}/types.yaml"
+
+    with open(yaml_file, encoding="utf-8") as file:
+        yaml_dict = yaml.safe_load(file)
+
+    type_chart_input = {}
+
+    for key, val in yaml_dict.items():
+        att_type = key
+        super_eff = val.get("super_effective")
+        not_eff = val.get("not_very_effective")
+        no_eff = val.get("no_effect")
+
+        for _i, defending in enumerate(super_eff):
+            type_chart_input[(att_type, defending)] = 2.0
+
+        for _i, defending in enumerate(not_eff):
+            type_chart_input[(att_type, defending)] = 0.5
+
+        for _i, defending in enumerate(no_eff):
+            type_chart_input[(att_type, defending)] = 0.0
+
+    return TypeChart(type_chart_input)
+    # return TypeChart(yaml.safe_load(data))

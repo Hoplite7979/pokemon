@@ -5,7 +5,7 @@ File Description: Test Functions to test classes PokemonType and TypeChart
 
 import pytest
 
-from pokebattle.core.types import PokemonType, TypeChart
+from pokebattle.core.types import PokemonType, TypeChart, load_type_chart
 
 
 # Stage 1, Task 0
@@ -117,3 +117,8 @@ def test_duplicate_defending_type_raises():
     input_chart = TypeChart(dual_type_chart)
     with pytest.raises(ValueError):
         input_chart.effectiveness(PokemonType.FIRE, (PokemonType.GRASS, PokemonType.GRASS))
+
+
+# Stage 1, Task 4
+def test_loads_valid_file(tmp_path):
+    load_type_chart("data")

@@ -109,27 +109,50 @@ def load_type_chart(path: Path) -> TypeChart:
         TypeChart
     """
 
-    yaml_file = f"{path}/types.yaml"
-
-    with open(yaml_file, encoding="utf-8") as file:
+    with open(path, encoding="utf-8") as file:
         yaml_dict = yaml.safe_load(file)
+
+    if yaml_dict.keys() not in PokemonType:
+        raise ValueError("Not all 17 valid types are present.")
 
     type_chart_input = {}
 
     for key, val in yaml_dict.items():
+        
+        error_handle_invalid_types(key)
+
+        if "super_effective" not in val:
+            raise ValueError(f"Under '{key}', a super_effective section isn't present in the input yaml file.")
+        elif "not_very_effective" not in val:
+            raise ValueError(f"Under '{key}', a not_very_effective section isn't present in the input yaml file.")
+        elif "no_effect" not in val:
+            raise ValueError(f"Under '{key}', a no_effect section isn't present in the input yaml file.")
+        
         att_type = key
         super_eff = val.get("super_effective")
         not_eff = val.get("not_very_effective")
         no_eff = val.get("no_effect")
 
-        for _i, defending in enumerate(super_eff):
-            type_chart_input[(att_type, defending)] = 2.0
+        all_effects = super_eff + not_eff + no_eff
 
-        for _i, defending in enumerate(not_eff):
-            type_chart_input[(att_type, defending)] = 0.5
+        if len(all_effects) == len(set(all_effects)):
+            for defending in super_eff:
+                error_handle_invalid_types(defending)
+                type_chart_input[(PokemonType(att_type), PokemonType(defending))] = 2.0
 
-        for _i, defending in enumerate(no_eff):
-            type_chart_input[(att_type, defending)] = 0.0
+            for defending in not_eff:
+                error_handle_invalid_types(defending)
+                type_chart_input[(PokemonType(att_type), PokemonType(defending))] = 0.5
+
+            for defending in no_eff:
+                error_handle_invalid_types(defending)
+                type_chart_input[(PokemonType(att_type), PokemonType(defending))] = 0.0
+        else:
+            raise ValueError("Duplicate types as defending types. Please adjust yaml file.")
+        
 
     return TypeChart(type_chart_input)
-    # return TypeChart(yaml.safe_load(data))
+
+def error_handle_invalid_types(type):
+    if type not in PokemonType:
+        raise ValueError(f'Type {type} does not exist in the input yaml file.')

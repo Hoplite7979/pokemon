@@ -112,22 +112,28 @@ def load_type_chart(path: Path) -> TypeChart:
     with open(path, encoding="utf-8") as file:
         yaml_dict = yaml.safe_load(file)
 
-    if yaml_dict.keys() not in PokemonType:
-        raise ValueError("Not all 17 valid types are present.")
+    for t in PokemonType:
+        if t.value not in yaml_dict:
+            raise ValueError(f"'{t.value}' isn't present in the yaml input file.")
 
     type_chart_input = {}
 
     for key, val in yaml_dict.items():
-        
         error_handle_invalid_types(key)
 
         if "super_effective" not in val:
-            raise ValueError(f"Under '{key}', a super_effective section isn't present in the input yaml file.")
+            raise ValueError(
+                f"Under '{key}', a super_effective section isn't present in the input yaml file."
+            )
         elif "not_very_effective" not in val:
-            raise ValueError(f"Under '{key}', a not_very_effective section isn't present in the input yaml file.")
+            raise ValueError(
+                f"Under '{key}', a not_very_effective section isn't present in the input yaml file."
+            )
         elif "no_effect" not in val:
-            raise ValueError(f"Under '{key}', a no_effect section isn't present in the input yaml file.")
-        
+            raise ValueError(
+                f"Under '{key}', a no_effect section isn't present in the input yaml file."
+            )
+
         att_type = key
         super_eff = val.get("super_effective")
         not_eff = val.get("not_very_effective")
@@ -149,10 +155,12 @@ def load_type_chart(path: Path) -> TypeChart:
                 type_chart_input[(PokemonType(att_type), PokemonType(defending))] = 0.0
         else:
             raise ValueError("Duplicate types as defending types. Please adjust yaml file.")
-        
 
     return TypeChart(type_chart_input)
 
-def error_handle_invalid_types(type):
-    if type not in PokemonType:
-        raise ValueError(f'Type {type} does not exist in the input yaml file.')
+
+def error_handle_invalid_types(type_input: str) -> None | ValueError:
+    if type_input not in PokemonType:
+        raise ValueError(f"Type {type_input} does not exist in the input yaml file.")
+
+    return None

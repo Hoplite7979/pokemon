@@ -117,4 +117,3 @@ def test_duplicate_defending_type_raises():
     input_chart = TypeChart(dual_type_chart)
     with pytest.raises(ValueError):
         input_chart.effectiveness(PokemonType.FIRE, (PokemonType.GRASS, PokemonType.GRASS))
-

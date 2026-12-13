@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from pokebattle.core.types import PokemonType, TypeChart, load_type_chart
+from pokebattle.core.types import PokemonType, load_type_chart
 
 # Stage 1, Task 4
 
@@ -47,4 +47,4 @@ def test_type_in_two_lists_raises():
 
 def test_missing_file_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
-        load_type_chart(Path(tmp_path))
+        load_type_chart(Path(tmp_path / "nothing_here.yaml"))

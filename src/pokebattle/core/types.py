@@ -159,7 +159,7 @@ def load_type_chart(path: Path) -> TypeChart:
     return TypeChart(type_chart_input)
 
 
-def error_handle_invalid_types(type_input: str) -> None | ValueError:
+def error_handle_invalid_types(type_input: str) -> None:
     if type_input not in PokemonType:
         raise ValueError(f"Type {type_input} does not exist in the input yaml file.")
 

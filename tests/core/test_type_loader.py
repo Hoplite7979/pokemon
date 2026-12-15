@@ -48,3 +48,27 @@ def test_type_in_two_lists_raises():
 def test_missing_file_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         load_type_chart(Path(tmp_path / "nothing_here.yaml"))
+
+# Stage 1 Task 5
+@pytest.mark.parametrize(
+    "attack, defend, expected",
+    [
+        (PokemonType.FIRE, (PokemonType.GRASS,), 2.0),
+        (PokemonType.WATER, (PokemonType.WATER,), 0.5),
+        (PokemonType.NORMAL, (PokemonType.GHOST,), 0.0),
+        (PokemonType.GHOST, (PokemonType.NORMAL,), 0.0),
+        (PokemonType.ELECTRIC, (PokemonType.GROUND,), 0.0),
+        (PokemonType.PSYCHIC, (PokemonType.DARK,), 0.0),
+        (PokemonType.FIGHTING, (PokemonType.GHOST,), 0.0),
+        (PokemonType.DRAGON, (PokemonType.DRAGON,), 2.0),
+        (PokemonType.GHOST, (PokemonType.STEEL,), 0.5),
+        (PokemonType.DARK, (PokemonType.STEEL,), 0.5),
+        (PokemonType.FIRE, (PokemonType.GRASS, PokemonType.STEEL), 4.0),
+        (PokemonType.FIRE, (PokemonType.WATER, PokemonType.DRAGON), 0.25),
+        (PokemonType.ELECTRIC, (PokemonType.WATER, PokemonType.GROUND), 0.0),
+        (PokemonType.ICE, (PokemonType.DRAGON, PokemonType.GROUND), 4.0),
+    ],
+)
+def test_effectiveness_multiplies_both_types(attack, defend, expected):
+    chart = load_type_chart(Path("data/types.yaml"))
+    assert chart.effectiveness(attack, defend) == expected

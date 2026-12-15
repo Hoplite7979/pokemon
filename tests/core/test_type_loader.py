@@ -45,6 +45,16 @@ def test_type_in_two_lists_raises():
         load_type_chart(Path("tests/test_data/invalid_yaml_5.yaml"))
 
 
+def test_missing_super_effective_section():
+    with pytest.raises(ValueError):
+        load_type_chart(Path("tests/test_data/invalid_yaml_6.yaml"))
+
+
+def test_missing_not_super_effective_section():
+    with pytest.raises(ValueError):
+        load_type_chart(Path("tests/test_data/invalid_yaml_7.yaml"))
+
+
 def test_missing_file_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         load_type_chart(Path(tmp_path / "nothing_here.yaml"))

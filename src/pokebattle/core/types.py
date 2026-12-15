@@ -100,10 +100,10 @@ class TypeChart:
 
 
 def load_type_chart(path: Path) -> TypeChart:
-    """
+    """Loads all type matchups into a valid gen 4 type chart object.
 
     Args:
-        path:
+        path: Path and file to a yaml file with all the type matchups
 
     return:
         TypeChart

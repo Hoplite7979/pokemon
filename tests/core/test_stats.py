@@ -7,7 +7,7 @@ import dataclasses
 
 import pytest
 
-from pokebattle.core.stats import BaseStats, EVs, IVs, Stat
+from pokebattle.core.stats import BaseStats, EVs, IVs, Stat, calc_hp, calc_stat
 
 
 # Stage 2, Task 0
@@ -54,3 +54,14 @@ def test_ivs_are_frozen():
 
     with pytest.raises(dataclasses.FrozenInstanceError):
         test_pokemon_ivs.attack = 20
+
+# Stage 2 Task 1
+def test_garchomp_stats():
+    assert calc_hp(108,24,74,78) == 289 # hp
+    assert calc_stat(130,12,190,78,1.1) == 278 # attack
+    assert calc_stat(95,30,91,78,1.0) == 193 # defense
+    assert calc_stat(80,16,48,78,0.9) == 135 # sp attack
+    assert calc_stat(85,23,84,78,1.0) == 171 # sp defense
+    assert calc_stat(102,5,23,78,1.0) == 171 # speed
+
+

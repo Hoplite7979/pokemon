@@ -68,6 +68,7 @@ def test_missing_file_raises(tmp_path):
         (PokemonType.WATER, (PokemonType.WATER,), 0.5),
         (PokemonType.NORMAL, (PokemonType.GHOST,), 0.0),
         (PokemonType.GHOST, (PokemonType.NORMAL,), 0.0),
+        (PokemonType.GROUND, (PokemonType.FLYING,), 0.0),
         (PokemonType.ELECTRIC, (PokemonType.GROUND,), 0.0),
         (PokemonType.PSYCHIC, (PokemonType.DARK,), 0.0),
         (PokemonType.FIGHTING, (PokemonType.GHOST,), 0.0),

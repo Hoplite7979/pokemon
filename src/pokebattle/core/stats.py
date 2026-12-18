@@ -92,7 +92,7 @@ def calc_hp(base: int, iv: int, ev: int, level: int) -> int:
     if level < 1 or level > 100:
         raise ValueError(f"Level {level} is out of limits, should be between 1 and 100")
 
-    return (((2 * base) + iv + (ev / 4) * level) / 100) + level + 10
+    return int(((((2 * base) + iv + (ev // 4)) * level) // 100) + level + 10)
 
 
 def calc_stat(base: int, iv: int, ev: int, level: int, nature_multiplier: float) -> int:
@@ -100,4 +100,4 @@ def calc_stat(base: int, iv: int, ev: int, level: int, nature_multiplier: float)
     if level < 1 or level > 100:
         raise ValueError(f"Level {level} is out of limits, should be between 1 and 100")
 
-    return ((((2 * base) + iv + (ev / 4) * level) / 100) + 5) * nature_multiplier
+    return int((((((2 * base) + iv + (ev // 4)) * level) // 100) + 5) * nature_multiplier)

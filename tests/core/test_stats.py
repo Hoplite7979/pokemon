@@ -55,13 +55,29 @@ def test_ivs_are_frozen():
     with pytest.raises(dataclasses.FrozenInstanceError):
         test_pokemon_ivs.attack = 20
 
+
 # Stage 2 Task 1
 def test_garchomp_stats():
-    assert calc_hp(108,24,74,78) == 289 # hp
-    assert calc_stat(130,12,190,78,1.1) == 278 # attack
-    assert calc_stat(95,30,91,78,1.0) == 193 # defense
-    assert calc_stat(80,16,48,78,0.9) == 135 # sp attack
-    assert calc_stat(85,23,84,78,1.0) == 171 # sp defense
-    assert calc_stat(102,5,23,78,1.0) == 171 # speed
+    assert calc_hp(108, 24, 74, 78) == 289  # hp
+    assert calc_stat(130, 12, 190, 78, 1.1) == 278  # attack
+    assert calc_stat(95, 30, 91, 78, 1.0) == 193  # defense
+    assert calc_stat(80, 16, 48, 78, 0.9) == 135  # sp attack
+    assert calc_stat(85, 23, 84, 78, 1.0) == 171  # sp defense
+    assert calc_stat(102, 5, 23, 78, 1.0) == 171  # speed
 
 
+def test_level_1_minimum_stats():
+    assert calc_hp(45, 0, 0, 1) == 11
+    assert calc_stat(45, 0, 0, 1, 1.0) == 5
+
+
+def test_level_100_max_stat():
+    assert calc_stat(255, 31, 252, 100, 1.1) == 669
+
+
+def test_level_out_of_range_raises():
+    with pytest.raises(ValueError):
+        calc_hp(45, 0, 0, 0)
+
+    with pytest.raises(ValueError):
+        calc_stat(45, 0, 0, 101, 1.0)

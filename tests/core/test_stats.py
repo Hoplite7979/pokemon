@@ -7,7 +7,16 @@ import dataclasses
 
 import pytest
 
-from pokebattle.core.stats import BaseStats, EVs, IVs, Stat, calc_hp, calc_stat
+from pokebattle.core.stats import (
+    BaseStats,
+    EVs,
+    IVs,
+    Stat,
+    calc_hp,
+    calc_stat,
+    Nature,
+    load_natures,
+)
 
 
 # Stage 2, Task 0
@@ -82,6 +91,52 @@ def test_level_out_of_range_raises():
     with pytest.raises(ValueError):
         calc_stat(45, 0, 0, 101, 1.0)
 
+
 # Stage 2 Task 2
 def test_adamant_multipliers():
+    poke_nature = Nature("adamant", Stat.ATTACK, Stat.SP_ATTACK)
+    assert poke_nature.multiplier(Stat.ATTACK) == 1.1
+    assert poke_nature.multiplier(Stat.SPEED) == 1.0
+    assert poke_nature.multiplier(Stat.SP_ATTACK) == 0.9
+
+
+def test_neutral_nature_is_all_ones():
+    poke_nature = Nature("hardy", None, None)
+    assert poke_nature.multiplier(Stat.ATTACK) == 1.0
+    assert poke_nature.multiplier(Stat.DEFENSE) == 1.0
+    assert poke_nature.multiplier(Stat.SPEED) == 1.0
+    assert poke_nature.multiplier(Stat.SP_ATTACK) == 1.0
+    assert poke_nature.multiplier(Stat.SP_DEFENSE) == 1.0
+
+
+def test_nature_cannot_touch_hp():
+    with pytest.raises(ValueError):
+        Nature("fake", Stat.HP, Stat.ATTACK)
+
+
+def test_nature_cannot_affect_the_same_stat():
+    with pytest.raises(ValueError):
+        Nature("fake", Stat.ATTACK, Stat.ATTACK)
+
+
+def test_nature_needs_both_or_neither():
+    with pytest.raises(ValueError):
+        Nature("fake", Stat.ATTACK, None)
+
+
+def test_load_natures_has_25():
+    all_natures = load_natures("data/natures.yaml")
     
+    assert len(all_natures) == 25
+
+    i = 0
+    for key, val in all_natures.items():
+        if val.increased == None:
+            i += 1
+
+    assert i == 5
+
+
+def test_unknown_stat_in_yaml_raises():
+    with pytest.raises(ValueError, match="speeed"):
+        load_natures("tests/test_data/invalid_yaml_8.yaml")

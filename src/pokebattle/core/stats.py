@@ -112,7 +112,7 @@ class Nature:
     increased: Stat | None
     decreased: Stat | None
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
 
         # Checking if stat is HP
         if self.increased == Stat.HP or self.decreased == Stat.HP:
@@ -133,9 +133,21 @@ class Nature:
         return 1.0
 
 
-def load_natures(path: Path) -> Nature:
+def load_natures(path: Path) -> dict[str, Nature]:
 
     with open(path, encoding="utf-8") as file:
         yaml_dict = yaml.safe_load(file)
 
-    return yaml_dict
+    output_nature_dict = {}
+
+    for nature_name, val in yaml_dict.items():
+        increased = val["increased"]
+        decreased = val["decreased"]
+
+        if increased == None and decreased == None:
+            output_nature_dict[nature_name] = Nature(nature_name, None, None)
+            continue
+
+        output_nature_dict[nature_name] = Nature(nature_name, Stat(increased), Stat(decreased))
+
+    return output_nature_dict

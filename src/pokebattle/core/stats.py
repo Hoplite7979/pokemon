@@ -144,7 +144,7 @@ def load_natures(path: Path) -> dict[str, Nature]:
         increased = val["increased"]
         decreased = val["decreased"]
 
-        if increased == None and decreased == None:
+        if increased is None and decreased is None:
             output_nature_dict[nature_name] = Nature(nature_name, None, None)
             continue
 

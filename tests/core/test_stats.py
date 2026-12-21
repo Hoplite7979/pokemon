@@ -11,10 +11,10 @@ from pokebattle.core.stats import (
     BaseStats,
     EVs,
     IVs,
+    Nature,
     Stat,
     calc_hp,
     calc_stat,
-    Nature,
     load_natures,
 )
 
@@ -126,12 +126,12 @@ def test_nature_needs_both_or_neither():
 
 def test_load_natures_has_25():
     all_natures = load_natures("data/natures.yaml")
-    
+
     assert len(all_natures) == 25
 
     i = 0
-    for key, val in all_natures.items():
-        if val.increased == None:
+    for _key, val in all_natures.items():
+        if val.increased is None:
             i += 1
 
     assert i == 5

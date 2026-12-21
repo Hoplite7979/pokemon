@@ -6,6 +6,9 @@ File Description: Contains the Stat, BaseStats, IVs, and EVs classes.
 # from dataclasses import dataclass
 from dataclasses import dataclass, fields
 from enum import Enum
+from pathlib import Path
+
+import yaml
 
 
 class Stat(Enum):
@@ -101,3 +104,38 @@ def calc_stat(base: int, iv: int, ev: int, level: int, nature_multiplier: float)
         raise ValueError(f"Level {level} is out of limits, should be between 1 and 100")
 
     return int((((((2 * base) + iv + (ev // 4)) * level) // 100) + 5) * nature_multiplier)
+
+
+@dataclass(frozen=True)
+class Nature:
+    name: str
+    increased: Stat | None
+    decreased: Stat | None
+
+    def __post_init__(self):
+
+        # Checking if stat is HP
+        if self.increased == Stat.HP or self.decreased == Stat.HP:
+            raise ValueError("Natures cannot alter the HP stat")
+
+        # Checking valid increased and decrease values
+        if (self.increased is None) != (self.decreased is None):
+            raise ValueError("increased and decreased stats must be both set or both be None")
+        if self.increased is not None and self.increased is self.decreased:
+            raise ValueError("Neutral natures should set increased and decreased to None")
+
+    def multiplier(self, stat: Stat) -> float:
+        if stat is self.increased:
+            return 1.1
+        elif stat is self.decreased:
+            return 0.9
+
+        return 1.0
+
+
+def load_natures(path: Path) -> Nature:
+
+    with open(path, encoding="utf-8") as file:
+        yaml_dict = yaml.safe_load(file)
+
+    return yaml_dict

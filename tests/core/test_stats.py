@@ -81,3 +81,7 @@ def test_level_out_of_range_raises():
 
     with pytest.raises(ValueError):
         calc_stat(45, 0, 0, 101, 1.0)
+
+# Stage 2 Task 2
+def test_adamant_multipliers():
+    

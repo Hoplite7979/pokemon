@@ -16,7 +16,7 @@ class PokemonType(Enum):
     """All pokemon types accessible with this class.
 
     Attributes:
-        None
+        All the types as enums
     """
 
     NORMAL = "normal"

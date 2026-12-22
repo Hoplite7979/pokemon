@@ -12,6 +12,12 @@ import yaml
 
 
 class Stat(Enum):
+    """All pokemon stats accessible with this class.
+
+    Attributes:
+        All the 6 types as enums
+    """
+
     HP = "hp"
     ATTACK = "attack"
     DEFENSE = "defense"
@@ -25,8 +31,8 @@ class BaseStats:
     hp: int
     attack: int
     defense: int
-    sp_atk: int
-    sp_def: int
+    sp_attack: int
+    sp_defense: int
     speed: int
 
     def __post_init__(self) -> None:
@@ -39,14 +45,20 @@ class BaseStats:
                         {value}, which is out of that range."
                 )
 
+    def get(self, stat: Stat) -> int:
+        value = getattr(self, stat.value)
+        if not isinstance(value, int):
+            raise TypeError(f"Expected int, got {type(value).__name__}")
+        return value
+
 
 @dataclass(frozen=True)
 class IVs:
     hp: int
     attack: int
     defense: int
-    sp_atk: int
-    sp_def: int
+    sp_attack: int
+    sp_defense: int
     speed: int
 
     def __post_init__(self) -> None:
@@ -59,14 +71,20 @@ class IVs:
                         out of that range."
                 )
 
+    def get(self, stat: Stat) -> int:
+        value = getattr(self, stat.value)
+        if not isinstance(value, int):
+            raise TypeError(f"Expected int, got {type(value).__name__}")
+        return value
+
 
 @dataclass(frozen=True)
 class EVs:
     hp: int
     attack: int
     defense: int
-    sp_atk: int
-    sp_def: int
+    sp_attack: int
+    sp_defense: int
     speed: int
 
     def __post_init__(self) -> None:
@@ -88,6 +106,12 @@ class EVs:
         # Check combined total is less than 510
         if total_values > 510:
             raise ValueError(f"Total sum of EVs cannot exceed 510 - got {total_values}")
+
+    def get(self, stat: Stat) -> int:
+        value = getattr(self, stat.value)
+        if not isinstance(value, int):
+            raise TypeError(f"Expected int, got {type(value).__name__}")
+        return value
 
 
 def calc_hp(base: int, iv: int, ev: int, level: int) -> int:
@@ -153,15 +177,19 @@ def load_natures(path: Path) -> dict[str, Nature]:
     return output_nature_dict
 
 
-def calculate_stats(base: BaseStats, ivs: IVs, evs: EVs, level: int, nature: Nature) -> dict[Stat, int]:
-    
+def calculate_stats(
+    base: BaseStats, ivs: IVs, evs: EVs, level: int, nature: Nature
+) -> dict[Stat, int]:
+
     final_stats_dict = {}
 
     for stat in Stat:
-        if stat.name is "HP":
+        if stat is Stat.HP:
             calculated = calc_hp(base.hp, ivs.hp, evs.hp, level)
         else:
-            calculated = calc_stat(base.stat, ivs.stat, evs.stat, level, nature.multiplier(stat))
+            calculated = calc_stat(
+                base.get(stat), ivs.get(stat), evs.get(stat), level, nature.multiplier(stat)
+            )
 
         final_stats_dict[stat] = calculated
 

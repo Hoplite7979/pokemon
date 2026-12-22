@@ -151,3 +151,18 @@ def load_natures(path: Path) -> dict[str, Nature]:
         output_nature_dict[nature_name] = Nature(nature_name, Stat(increased), Stat(decreased))
 
     return output_nature_dict
+
+
+def calculate_stats(base: BaseStats, ivs: IVs, evs: EVs, level: int, nature: Nature) -> dict[Stat, int]:
+    
+    final_stats_dict = {}
+
+    for stat in Stat:
+        if stat.name is "HP":
+            calculated = calc_hp(base.hp, ivs.hp, evs.hp, level)
+        else:
+            calculated = calc_stat(base.stat, ivs.stat, evs.stat, level, nature.multiplier(stat))
+
+        final_stats_dict[stat] = calculated
+
+    return final_stats_dict

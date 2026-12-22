@@ -16,6 +16,7 @@ from pokebattle.core.stats import (
     calc_hp,
     calc_stat,
     load_natures,
+    calculate_stats,
 )
 
 
@@ -140,3 +141,13 @@ def test_load_natures_has_25():
 def test_unknown_stat_in_yaml_raises():
     with pytest.raises(ValueError, match="speeed"):
         load_natures("tests/test_data/invalid_yaml_8.yaml")
+
+# Stage 2, Task 3
+def test_garchomp_full_stats():
+    base = BaseStats(108, 130, 95, 80, 85, 102)
+    ivs = IVs(24, 12, 30, 16, 23, 5)
+    evs = EVs(74, 190, 91, 48, 84, 23)
+    level = 78
+    natures = load_natures("data/natures.yaml")
+    print(natures["adamant"])
+    assert calculate_stats(base, ivs, evs, level, natures["adamant"]) == {Stat.HP: 289, Stat.ATTACK: 278, Stat.DEFENSE: 193, Stat.SP_ATTACK: 135, Stat.SP_DEFENSE: 171, Stat.SPEED: 171}

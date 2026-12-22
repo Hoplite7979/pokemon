@@ -7,6 +7,7 @@ File Description: Contains the Stat, BaseStats, IVs, and EVs classes.
 from dataclasses import dataclass, fields
 from enum import Enum
 from pathlib import Path
+from typing import cast
 
 import yaml
 
@@ -46,10 +47,7 @@ class BaseStats:
                 )
 
     def get(self, stat: Stat) -> int:
-        value = getattr(self, stat.value)
-        if not isinstance(value, int):
-            raise TypeError(f"Expected int, got {type(value).__name__}")
-        return value
+        return cast(int, getattr(self, stat.value))
 
 
 @dataclass(frozen=True)
@@ -72,10 +70,7 @@ class IVs:
                 )
 
     def get(self, stat: Stat) -> int:
-        value = getattr(self, stat.value)
-        if not isinstance(value, int):
-            raise TypeError(f"Expected int, got {type(value).__name__}")
-        return value
+        return cast(int, getattr(self, stat.value))
 
 
 @dataclass(frozen=True)
@@ -108,10 +103,7 @@ class EVs:
             raise ValueError(f"Total sum of EVs cannot exceed 510 - got {total_values}")
 
     def get(self, stat: Stat) -> int:
-        value = getattr(self, stat.value)
-        if not isinstance(value, int):
-            raise TypeError(f"Expected int, got {type(value).__name__}")
-        return value
+        return cast(int, getattr(self, stat.value))
 
 
 def calc_hp(base: int, iv: int, ev: int, level: int) -> int:

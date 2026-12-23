@@ -1,6 +1,7 @@
 """
 File Name: stats.py
 File Description: Contains the Stat, BaseStats, IVs, and EVs classes.
+Methods in this file include: calc_hp, calc_stat, load_natures, and calculate_stats.
 """
 
 # from dataclasses import dataclass

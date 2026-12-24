@@ -1,0 +1,9 @@
+gible:
+  dex_number: 443
+  types: [dragon, ground]
+  base_stats: {hp: 58, attack: 70, defense: 45, sp_attack: 40, sp_defense: 45, speed: 42}
+  catch_rate: 45
+  evolutions:
+    into: gabite
+    trigger: level_up
+    min_level: 24

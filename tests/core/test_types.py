@@ -9,6 +9,7 @@ import pytest
 
 from pokebattle.core.types import PokemonType, TypeChart, load_type_chart
 
+
 # Stage 1, Task 0
 def test_pokemon_type_enum():
     for t in PokemonType:
@@ -119,6 +120,7 @@ def test_duplicate_defending_type_raises():
     with pytest.raises(ValueError):
         input_chart.effectiveness(PokemonType.FIRE, (PokemonType.GRASS, PokemonType.GRASS))
 
+
 # Stage 1, Task 4
 def test_loads_valid_file():
     chart = load_type_chart(Path("data/types.yaml"))
@@ -189,6 +191,6 @@ def test_missing_file_raises(tmp_path):
         (PokemonType.ICE, (PokemonType.DRAGON, PokemonType.GROUND), 4.0),
     ],
 )
-def test_effectiveness_multiplies_both_types(attack, defend, expected):
+def test_effectiveness_of_types(attack, defend, expected):
     chart = load_type_chart(Path("data/types.yaml"))
     assert chart.effectiveness(attack, defend) == expected

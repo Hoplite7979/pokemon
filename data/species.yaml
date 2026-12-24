@@ -1,9 +1,107 @@
+turtwig:
+  dex_number: 387
+  types: [grass]
+  base_stats: {hp: 55, attack: 68, defense: 64, sp_attack: 45, sp_defense: 55, speed: 31}
+  catch_rate: 45
+  evolutions:
+    - into: grotle
+      trigger: level_up
+      min_level: 18
+
+grotle:
+  dex_number: 388
+  types: [grass]
+  base_stats: {hp: 75, attack: 89, defense: 85, sp_attack: 55, sp_defense: 65, speed: 36}
+  catch_rate: 45
+  evolutions:
+    - into: torterra
+      trigger: level_up
+      min_level: 32
+
+torterra:
+  dex_number: 389
+  types: [grass, ground]
+  base_stats: {hp: 95, attack: 109, defense: 105, sp_attack: 75, sp_defense: 85, speed: 56}
+  catch_rate: 45
+  evolutions: []
+
+chimchar:
+  dex_number: 390
+  types: [fire]
+  base_stats: {hp: 44, attack: 58, defense: 44, sp_attack: 58, sp_defense: 44, speed: 61}
+  catch_rate: 45
+  evolutions:
+    - into: monferno
+      trigger: level_up
+      min_level: 14
+
+monferno:
+  dex_number: 391
+  types: [fire, fighting]
+  base_stats: {hp: 64, attack: 78, defense: 52, sp_attack: 78, sp_defense: 52, speed: 81}
+  catch_rate: 45
+  evolutions:
+    - into: infernape
+      trigger: level_up
+      min_level: 36
+
+infernape:
+  dex_number: 392
+  types: [fire, fighting]
+  base_stats: {hp: 76, attack: 104, defense: 71, sp_attack: 104, sp_defense: 71, speed: 108}
+  catch_rate: 45
+  evolutions: []
+
+piplup:
+  dex_number: 393
+  types: [water]
+  base_stats: {hp: 53, attack: 51, defense: 53, sp_attack: 61, sp_defense: 56, speed: 40}
+  catch_rate: 45
+  evolutions:
+    - into: prinplup
+      trigger: level_up
+      min_level: 16
+
+prinplup:
+  dex_number: 394
+  types: [water]
+  base_stats: {hp: 64, attack: 66, defense: 68, sp_attack: 81, sp_defense: 76, speed: 50}
+  catch_rate: 45
+  evolutions:
+    - into: empoleon
+      trigger: level_up
+      min_level: 36
+
+empoleon:
+  dex_number: 395
+  types: [water, steel]
+  base_stats: {hp: 84, attack: 86, defense: 88, sp_attack: 111, sp_defense: 101, speed: 60}
+  catch_rate: 45
+  evolutions: []
+
 gible:
   dex_number: 443
   types: [dragon, ground]
   base_stats: {hp: 58, attack: 70, defense: 45, sp_attack: 40, sp_defense: 45, speed: 42}
   catch_rate: 45
   evolutions:
-    into: gabite
-    trigger: level_up
-    min_level: 24
+    - into: gabite
+      trigger: level_up
+      min_level: 24
+
+gabite:
+  dex_number: 444
+  types: [dragon, ground]
+  base_stats: {hp: 68, attack: 90, defense: 65, sp_attack: 50, sp_defense: 55, speed: 82}
+  catch_rate: 45
+  evolutions:
+    - into: garchomp
+      trigger: level_up
+      min_level: 48
+
+garchomp:
+  dex_number: 445
+  types: [dragon, ground]
+  base_stats: {hp: 108, attack: 130, defense: 95, sp_attack: 80, sp_defense: 85, speed: 102}
+  catch_rate: 45
+  evolutions: []

@@ -3,7 +3,6 @@ File Name: species.py
 File Description: Contains the Species class.
 """
 
-# from dataclasses import dataclass
 from dataclasses import dataclass
 from enum import Enum
 
@@ -35,8 +34,8 @@ class Evolution:
                 )
             elif self.min_level < 1 or self.min_level > 100:
                 raise ValueError(
-                    f"For the level up evolution into {self.into}, the minimum level is \
-                        out of range (range between levels 1 to 100)."
+                    f"For the level up evolution into {self.into}, the minimum level is "
+                    f"out of range (range between levels 1 to 100)."
                 )
             return
 
@@ -49,7 +48,7 @@ class Evolution:
 class Species:
     dex_number: int
     name: str
-    types: tuple[PokemonType, PokemonType]
+    types: tuple[PokemonType, PokemonType] | tuple[PokemonType]
     base_stats: BaseStats
     catch_rate: int
     evolutions: tuple[Evolution, ...] = ()
@@ -59,8 +58,8 @@ class Species:
         # Check valid dex number
         if self.dex_number < 1 or self.dex_number > 493:
             raise ValueError(
-                f"{self.name} has a dex number of {self.dex_number}, which is out of the \
-                    1 to 493 range."
+                f"{self.name} has a dex number of {self.dex_number}, which is out of the "
+                f"1 to 493 range."
             )
 
         # Check if types are duplicate and valid amount of types
@@ -70,13 +69,13 @@ class Species:
             )
         if len(self.types) < 1 or len(self.types) > 2:
             raise ValueError(
-                f"{self.name} has an invalid amount of types. Amount of types provided: \
-                    {len(self.types)}"
+                f"{self.name} has an invalid amount of types. Amount of types provided: "
+                f"{len(self.types)}"
             )
 
         # Check valid catch rate number
         if self.catch_rate < 1 or self.catch_rate > 255:
             raise ValueError(
-                f"{self.name} has a catch rate of {self.catch_rate}, which is outside of the \
-                    1 to 255 range."
+                f"{self.name} has a catch rate of {self.catch_rate}, which is outside of the "
+                f"1 to 255 range."
             )

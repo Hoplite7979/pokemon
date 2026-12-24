@@ -7,6 +7,11 @@ from pokebattle.core.stats import BaseStats
 from pokebattle.core.types import PokemonType
 
 garchomp_base = BaseStats(108, 130, 95, 80, 85, 102)
+turtwig_base = BaseStats(55, 68, 64, 45, 55, 31)
+
+
+def test_valid_species_is_stored():
+    Species(387, "turtwig", (PokemonType.GRASS), turtwig_base, 44)
 
 
 def test_valid_species_is_stored():
@@ -77,7 +82,8 @@ def test_level_up_evolution_needs_level():
 
 
 def test_item_evolution_has_item():
-    Evolution("vaporeon", EvolutionTrigger.ITEM, None, "water stone")
+    vap_evo = Evolution("vaporeon", EvolutionTrigger.ITEM, None, "water_stone")
+    assert vap_evo.item == "water_stone"
 
 
 def test_item_evolution_needs_item():
@@ -86,8 +92,8 @@ def test_item_evolution_needs_item():
 
 
 def test_evolution_is_neither_level_up_or_item():
-    with pytest.raises(AttributeError):
-        Evolution("chatot", EvolutionTrigger.HELLO)
+    with pytest.raises(ValueError):
+        EvolutionTrigger("trade")
 
 
 def test_species_is_frozen():

@@ -1,12 +1,12 @@
 from typing import Protocol
-from pokebattle.core.species import Evolution, EvolutionTrigger, Species
+from pokebattle.core.species import Species
 
 
-class SpeciesNotFound(Exception):
+class SpeciesNotFoundError(Exception):
     pass
 
 
 class Repository(Protocol):
 
-    def get_species(name: str) -> Species:
+    def get_species(self, name: str) -> Species:
         pass
